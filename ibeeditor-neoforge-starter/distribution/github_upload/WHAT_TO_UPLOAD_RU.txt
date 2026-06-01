@@ -1,0 +1,58 @@
+Что загружать на GitHub Release
+===============================
+
+Вариант 1 — самый простой и безопасный для теста
+------------------------------------------------
+В GitHub Release загрузи только 2 файла:
+
+1) jar твоего мода:
+   build/libs/ibeeditor-0.1.0.jar
+
+2) официальный NeoForge installer:
+   neoforge-21.4.157-installer.jar
+
+Пример Release assets:
+- ibeeditor-0.1.0.jar
+- neoforge-21.4.157-installer.jar
+
+ВАЖНО:
+- Не загружай Minecraft client jar.
+- Не загружай папку assets.
+- Не загружай com/mojang, net/minecraft из libraries.
+- Не загружай launcher_accounts.json, options.txt, saves, resourcepacks.
+
+Что точно нельзя/не надо загружать
+----------------------------------
+НЕ загружай:
+.minecraft/versions/1.21.4/1.21.4.jar
+.minecraft/assets/
+.minecraft/libraries/com/mojang/
+.minecraft/libraries/net/minecraft/
+.minecraft/launcher_accounts.json
+.minecraft/usercache.json
+.minecraft/saves/
+.minecraft/options.txt
+
+Если хочешь, чтобы NeoForge ставился без обращения к официальному Maven
+-----------------------------------------------------------------------
+Это сложнее. Можно попробовать сделать cache-pack только из файлов NeoForge и open-source библиотек.
+Для этого смотри скрипт collect_neoforge_cache_pack.ps1 рядом с этим файлом.
+
+Но для публичного GitHub лучше сначала попробовать вариант 1:
+- мод jar
+- официальный neoforge installer jar
+
+Где взять NeoForge installer
+----------------------------
+Официальная ссылка для 21.4.157:
+https://maven.neoforged.net/releases/net/neoforged/neoforge/21.4.157/neoforge-21.4.157-installer.jar
+
+Как получить прямые ссылки после загрузки
+-----------------------------------------
+После публикации GitHub Release нажми правой кнопкой по файлу в Assets -> Copy link address.
+
+Примеры прямых ссылок:
+https://github.com/USER/REPO/releases/download/v0.1.0/ibeeditor-0.1.0.jar
+https://github.com/USER/REPO/releases/download/v0.1.0/neoforge-21.4.157-installer.jar
+
+Потом эти ссылки можно вставить в web installer.
